@@ -1,0 +1,26 @@
+orb:
+  config_manager:
+    active: local
+  backends:
+    device_discovery:
+      port: 22
+    common:
+      diode:
+        target: "grpcs://packetcoders.cloud.netboxapp.com/diode"
+        client_id: ${DIODE_CLIENT_ID}
+        client_secret: ${DIODE_CLIENT_SECRET}
+        agent_name: device-agent
+  policies: 
+    device_discovery:
+      discovery_1:
+        config:
+          # schedule: "* * * * *"
+          defaults:
+            site: "London"
+        scope:
+          - driver: eos
+            hostname: "172.29.154.101"
+            username: "admin"
+            password: ${DEVICE_PASSWORD}
+              
+

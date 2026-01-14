@@ -1,0 +1,29 @@
+version: "3"
+
+dotenv:
+  - .env
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  device_agent:
+    cmds:
+      - |
+        docker run --rm \
+          -v /home/rick/diode-demo/agents:/opt/orb/ \
+          -e DIODE_CLIENT_ID="${DIODE_CLIENT_ID}" \
+          -e DIODE_CLIENT_SECRET="${DIODE_CLIENT_SECRET}" \
+          -e DEVICE_PASSWORD="${DEVICE_PASSWORD}" \
+          netboxlabs/orb-agent:2.6.0 run -c /opt/orb/device_agent.yaml
+
+  network_agent:
+    cmds:
+      - |
+        docker run --rm \
+          -v /home/rick/diode-demo/agents:/opt/orb/ \
+          -e DIODE_CLIENT_ID="${DIODE_CLIENT_ID}" \
+          -e DIODE_CLIENT_SECRET="${DIODE_CLIENT_SECRET}" \
+          netboxlabs/orb-agent:2.6.0 run -c /opt/orb/network_agent.yaml

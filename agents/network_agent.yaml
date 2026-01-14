@@ -1,0 +1,23 @@
+orb:
+  config_manager:
+    active: local
+  backends:
+    network_discovery:
+    common:
+      diode:
+        target: "grpcs://packetcoders.cloud.netboxapp.com/diode"
+        client_id: ${DIODE_CLIENT_ID}
+        client_secret: ${DIODE_CLIENT_SECRET}
+        agent_name: device-agent
+  policies: 
+    network_discovery:
+      discovery_1:
+        config:
+          # schedule: "* * * * *"
+          defaults:
+            site: "London"
+        scope:
+          targets:
+            - "172.29.154.0/24"
+              
+
