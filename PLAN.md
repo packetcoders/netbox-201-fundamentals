@@ -100,6 +100,8 @@ Explanation of the answer here.
 
 **File:** [workbooks/001_branching_changemgmt.md](workbooks/001_branching_changemgmt.md)
 
+**Exercises & Tasks:** [WB_1_wanted.md](WB_1_wanted.md)
+
 **Target Learning Objectives:**
 - [ ] _Add objective 1_
 - [ ] _Add objective 2_
@@ -129,6 +131,8 @@ _Add planning notes, ideas, or open questions here._
 
 **File:** [workbooks/002_discovery.md](workbooks/002_discovery.md)
 
+**Exercises & Tasks:** [WB_2_wanted.md](WB_2_wanted.md)
+
 **Target Learning Objectives:**
 - [ ] _Add objective 1_
 - [ ] _Add objective 2_
@@ -157,6 +161,8 @@ _Add planning notes, ideas, or open questions here._
 ### Workbook 003: Assurance
 
 **File:** [workbooks/003_assurance.md](workbooks/003_assurance.md)
+
+**Exercises & Tasks:** [WB_3_wanted.md](WB_3_wanted.md)
 
 **Target Learning Objectives:**
 - [ ] _Add objective 1_
