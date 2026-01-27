@@ -6,7 +6,7 @@ dotenv:
 tasks:
   default:
     cmds:
-      - task --list
+      - task --list-all
     silent: true
 
   device_agent:
@@ -27,3 +27,11 @@ tasks:
           -e DIODE_CLIENT_ID="${DIODE_CLIENT_ID}" \
           -e DIODE_CLIENT_SECRET="${DIODE_CLIENT_SECRET}" \
           netboxlabs/orb-agent:2.6.0 run -c /opt/orb/network_agent.yaml
+
+  sdk_excel:
+    cmds:
+      - uv run sdk/diode_sdk_import_excel.py
+
+  sdk_simple:
+    cmds:
+      - uv run sdk/diode_sdk_simple_create.py

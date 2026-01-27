@@ -10,17 +10,18 @@ orb:
         client_id: ${DIODE_CLIENT_ID}
         client_secret: ${DIODE_CLIENT_SECRET}
         agent_name: device-agent
-  policies: 
+  policies:
     device_discovery:
       discovery_1:
         config:
           # schedule: "* * * * *"
           defaults:
             site: "London"
+            tenant: "Network Discovery Agent"
         scope:
           - driver: eos
             hostname: "172.29.154.101"
             username: "admin"
             password: ${DEVICE_PASSWORD}
-              
+
 

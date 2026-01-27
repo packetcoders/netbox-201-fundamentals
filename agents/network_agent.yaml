@@ -3,21 +3,25 @@ orb:
     active: local
   backends:
     network_discovery:
+      log_level: DEBUG
     common:
       diode:
         target: "grpcs://packetcoders.cloud.netboxapp.com/diode"
         client_id: ${DIODE_CLIENT_ID}
         client_secret: ${DIODE_CLIENT_SECRET}
-        agent_name: device-agent
-  policies: 
+        agent_name: network-agent
+  policies:
     network_discovery:
       discovery_1:
         config:
           # schedule: "* * * * *"
           defaults:
             site: "London"
+            tenant: "Network Discovery Agent"
         scope:
           targets:
-            - "172.29.154.0/24"
-              
+            - 172.29.154.0/24
+          fast_mode: True     # Scan fewer ports than the default scan
+          max_retries: 0      # Caps number of port scan probe retransmissions
+
 
