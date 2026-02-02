@@ -3,33 +3,23 @@
 ## Learning Objectives
 
 By the end of this workbook, you will be able to:
-- Configure a dedicated branch for Diode imports.
-- Use the Diode SDK to programmatically create devices in NetBox.
-- Import device data from Excel spreadsheets using Diode SDK.
-- Configure and run Network Discovery Agents to auto-discover devices.
-- Understand how discovered data flows through the Assurance workflow.
+- Use the Diode SDK to add Devices to NetBox using Python.
+- Use the Diode SDK to import Devices from an Excel file.
+- Configure and run Network Discovery Agents to auto-discover devices into NetBox.
+- Configure and run Device  Discovery Agents to import device data into NetBox.
 
 ## Overview
 
-In this workbook, you will explore the various methods for importing data into NetBox using the Diode discovery features. You will work with the Diode SDK to create devices programmatically and import data from Excel files. You will also configure Discovery Agents to automatically discover network devices. Because Assurance is enabled, all imported data will be held for review rather than being applied directly to the main branch.
+In this workbook, you will explore the various methods for importing data into NetBox using the Diode discovery features. You will work with the Diode SDK to create devices programmatically and import data from Excel files. You will also configure Discovery Agents to automatically discover network devices.
 
 ## Before You Begin
 
-The following prerequisites are required before beginning these exercises:
-
-1. Access to a NetBox instance with Diode plugin installed and configured.
-2. Access to the terminal/command line to run Python scripts.
-3. The Diode SDK installed in your Python environment.
-4. The `devices.xlsx` file available in the project directory.
-
-> [!NOTE]
-> Your username and password would have been supplied to you previously. Ensure the Diode plugin is properly configured with API credentials.
-
----
+1. Ensure you can access your NetBox instance using the URL and credentials provided to you.
+2. Ensure you can access the device provided to you for terminal access.
 
 ## Exercise 1: Working with Diode SDK
 
-In this exercise, you will import data into NetBox using the Diode SDK. The SDK provides a programmatic way to ingest device and infrastructure data.
+In this exercise, you will import data into NetBox using the Diode SDK. The SDK provides a programmatic way to ingest device and infrastructure data using Python scripts.
 
 ### Task 1 – Create and Assign a Discovery Branch
 
@@ -39,18 +29,32 @@ Before importing data, you will configure a dedicated branch for Diode imports.
 2. Click **+ Add** to create a new branch.
 3. Fill in the branch details:
 
-   | Setting | Description |
+   | Field | Setting |
    |---------|-------------|
    | Name    | Enter **imported_via_diode** |
 
 4. Click **Create** to save the branch.
-5. Navigate to the **Diode Plugin** settings (typically under **Plugins > Diode**).
-6. Locate the branch configuration option.
+5. Go to **Diode / Settings** in the left-hand navigation.
+6. Click Edit (top right).
 7. Set the target branch to **imported_via_diode**.
-8. Save the plugin settings.
+8. Click **Save**.
 
-> [!NOTE]
-> Setting a dedicated branch for Diode imports ensures that discovered data is isolated until reviewed and approved.
+### Task 2 - Confirm Diode Target and Credentials
+In this task we will confirm the Diode target and client credentials which will be used shortly when configuring our Diode SDK and agent.
+
+**Diode Target**
+
+1. Navigate to **Diode / Settings** in the left-hand navigation.
+2. Take note of the **Diode target**.
+
+
+**Client Credentials**
+
+1. Navigate to **Diode / Client Credentials** in the left-hand navigation.
+2. Click **Add a credential**.
+3. Add a **Client Name** of **discovery_credentials**.
+4. Copy the **Client ID** and **Client Secret**.
+
 
 ### Task 2 – Create Devices Using Diode SDK
 
@@ -172,7 +176,7 @@ python diode_sdk_import_excel.py
 > [!NOTE]
 > The imported data will be held in Assurance for review. In Workbook 3, you will learn how to review and apply this data.
 
----
+
 
 ## Exercise 2: Working with Discovery Agents
 
@@ -228,7 +232,6 @@ No. Because Assurance is enabled, the discovered devices are held for review bef
 > [!NOTE]
 > In Workbook 3, you will learn how to work with the Assurance feature to review and apply all the data imported in this workbook.
 
----
 
 ## Summary
 

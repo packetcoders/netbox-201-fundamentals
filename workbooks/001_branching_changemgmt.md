@@ -17,14 +17,8 @@ In this workbook, you will learn how to use NetBox's branching feature to safely
 
 ## Before You Begin
 
-The following prerequisites are required before beginning these exercises:
+Please ensure you can access your NetBox instance using the URL and credentials provided to you.
 
-1. Access to a NetBox instance with branching enabled.
-2. A user account with permissions to create branches and manage change requests.
-3. At least two existing devices (e.g., **leaf1** and **leaf2**) in your NetBox instance.
-
-> [!NOTE]
-> Your username and password would have been supplied to you previously.
 
 ## Exercise 1: Working with Branches
 
@@ -36,7 +30,8 @@ In this exercise, you will create a branch, isolate changes to that branch, revi
 2. Click the **+ Add** button to create a new branch.
 3. Fill in the branch details:
 
-   | Setting | Description |
+
+   | Field | Setting |
    |---------|-------------|
    | Name    | Enter **add-device** |
 
@@ -47,7 +42,6 @@ In this exercise, you will create a branch, isolate changes to that branch, revi
 1. Locate the branch selector in the top navigation bar of NetBox.
 2. Click on the branch selector dropdown.
 3. Select the **add-device** branch from the list.
-4. Confirm that the interface now indicates you are working in the **add-device** branch.
 
 > [!TIP]
 > The branch indicator in the navigation bar will change color or display the branch name to confirm your active branch.
@@ -59,13 +53,13 @@ While in the **add-device** branch, you will create a new device.
 1. Navigate to **Devices > Devices** and click **+ Add**.
 2. Create a new device with the following values:
 
-   | Setting | Description |
+
+   | Field | Setting |
    |---------|-------------|
    | Name    | Enter **leaf3** |
    | Device Role | Select an appropriate role (e.g., **Leaf**) |
    | Device Type | Select an available device type |
-   | Site    | Select your site |
-   | Status  | Select **Active** |
+   | Site    | Select any site |
 
 3. Click **Create** to save the device.
 4. Verify that **leaf3** now appears in the device list.
@@ -76,7 +70,7 @@ Now you will switch back to the main branch and make a separate change.
 
 1. Click the branch selector and switch back to the **main** branch.
 2. Navigate to **Devices > Devices** and select **leaf2**.
-3. Click **Edit** and make a modification (for example, update the description or change the status).
+3. Click **Edit** and add a description as "**Example Description**.
 4. Click **Save** to commit the change to the main branch.
 
 > [!NOTE]
@@ -88,12 +82,12 @@ Now you will switch back to the main branch and make a separate change.
 2. Navigate to **Branching > Branches** and select **add-device**.
 3. Review the branch details page and locate the diff information:
 
-   | Section | Description |
+
+   | Field | Setting |
    |---------|-------------|
    | Changes Ahead | Changes in this branch that are not in main |
    | Changes Behind | Changes in main that are not in this branch |
 
-4. Click on **Diff** to see a detailed comparison of the changes.
 
 **Question**: What changes are shown as "ahead" and what changes are shown as "behind"?
 
@@ -107,32 +101,31 @@ The creation of <b>leaf3</b> should appear as a change "ahead" (exists in the br
 ### Task 6 – Confirm the Schema ID
 
 1. While viewing the **add-device** branch details, locate the **Schema ID** field.
-2. Note the Schema ID value displayed.
-3. This ID helps track the schema version and ensures compatibility when merging.
 
 > [!NOTE]
-> The Schema ID ensures that your branch is compatible with the current main branch schema. If the schema has changed significantly, you may need to rebase your branch.
+   > The Schema ID is used when querying the NetBox API (REST or GraphQL) via the HTTP header `X-NetBox-Branch` to specify which branch to return data from. 
 
 ### Task 7 – Sync Changes from Main
 
 Before merging your changes, you should sync the latest changes from main into your feature branch.
 
 1. Navigate to **Branching > Branches** and select **add-device**.
-2. Click the **Sync** or **Rebase** button to pull changes from main.
-3. Review any conflicts if they exist and resolve them.
-4. Confirm that the "Changes Behind" count is now zero.
+2. Click the **Sync** button. 
+3. Click **commit changes** then click **Sync Branch** to pull changes from main.
+4. Confirm that the "Changes Behind" count is now zero (note: you may need to refresh the page).
+5. Go to **Devices > Devices** and select **leaf2**. Confirm the description shows **Example Description**.
 
 ### Task 8 – Merge the Feature Branch
 
 1. From the **add-device** branch details page, click **Merge**.
-2. Review the summary of changes that will be merged into main.
-3. Confirm the merge operation.
-4. Switch to the **main** branch and verify that **leaf3** now exists.
+2. Click the **commit changes** button, Leave the Merge Strategy as **Iterative** and click **Merge**.
+3. Switch to the **main** branch and verify that **leaf3** now exists.
 
 > [!TIP]
 > After a successful merge, the feature branch can be deleted if no longer needed.
 
----
+
+
 
 ## Exercise 2: Working with Change Management
 
@@ -142,43 +135,50 @@ In the previous exercise, there were no controls over who could merge or review 
 
 First, you will create a rule, then create a policy that uses that rule.
 
-1. Navigate to **Change Management > Rules** and click **+ Add**.
-2. Create a new rule with the following values:
+1. Navigate to **Change Management > Policies** and click **+ Add**.
+2. Create a new policy:
 
-   | Setting | Description |
-   |---------|-------------|
-   | Name    | Enter **Require Approval** |
-   | Type    | Select **Approval Required** |
 
-3. Click **Create** to save the rule.
-4. Navigate to **Change Management > Policies** and click **+ Add**.
-5. Create a new policy:
-
-   | Setting | Description |
+   | Field | Setting |
    |---------|-------------|
    | Name    | Enter **Standard Review Policy** |
-   | Rules   | Select the **Require Approval** rule |
 
-6. Click **Create** to save the policy.
+3. Click **Create** to save the policy.
 
-### Task 2 – Make a New Branch and Change
+### Task 2 – Create Change Management Policy Rules
+
+1. Navigate to **Change Management > Policy Rules** and click **+ Add**.
+2. Create a new rule with the following values:
+
+
+   | Field | Setting |
+   |---------|-------------|
+   | Policy  | Select the **Standard Review Policy** |
+   | Name    | Enter **Approval Team 1** |
+   | Enabled    | Enabled |
+   | Reviewers | Select **Admin** |
+3. Click **Create** to save the rule.
+
+
+
+### Task 3 – Create a Change
 
 1. Navigate to **Branching > Branches** and create a new branch called **add-prefix**.
 2. Switch to the **add-prefix** branch.
 3. Navigate to **IPAM > Prefixes** and click **+ Add**.
 4. Create a new prefix:
 
-   | Setting | Description |
+   | Field | Setting |
    |---------|-------------|
    | Prefix  | Enter **10.0.0.0/24** |
    | Status  | Select **Active** |
 
 5. Click **Create** to save the prefix.
 
-### Task 3 – Attempt to Merge
+### Task 4 – Attempt to Merge
 
 1. Navigate to **Branching > Branches** and select **add-prefix**.
-2. Click **Merge** to attempt merging the changes.
+2. Click **Merge** to merge the changes to the main branch.
 3. Observe the error message that appears.
 
 **Question**: What message did you receive?
@@ -186,34 +186,51 @@ First, you will create a rule, then create a policy that uses that rule.
 <details>
 <summary><b>Answer</b></summary>
 <br>
-You should receive a message stating: <i>"No change request has been approved for this branch. Only dry runs are permitted."</i> This indicates that the Change Management policy is enforcing approval requirements.
+You should receive a message stating: 
+
+> "No change request has been approved for this branch. Only 
+dry runs are permitted." 
+
+This indicates that the Change Management policy is enforcing change management approval.
 
 </details>
 
-### Task 4 – Perform the Review Process
+### Task 5 – Create a Change Request 
 
-1. From the branch details page, click **Request Review** or **Change Request**.
-2. Select the **Standard Review Policy** from the policy dropdown.
-3. Set the initial status to **Needs Review**.
-4. Observe that the policy rules show a cross (indicating incomplete) and the status shows "Needs Review".
-5. Navigate to the **Changes** tab to review the proposed changes.
-6. Optionally, add comments on specific changes if needed.
-7. Click **Add Review**.
-8. In the review dialog, set the status to **Approved**.
-9. Submit the review.
-10. Observe that the status now shows **Approved** and the policy rules show complete (checkmark).
+1. From the branch details page, click **Request Review**.
+2. Create a new Change Request using the following details:
+
+| Field | Setting |
+|---------|-------------|
+| Name    | Enter **Add Prefix** |
+| Policy  | Select **Standard Review Policy** |
+| Branch  | Select **add-prefix** |
+| Status  | Select **Needs Review** |
+| Priority | Select **Normal** |
 
 > [!NOTE]
 > In a real environment, the reviewer would typically be a different person than the one who made the changes.
 
+### Task 5 - Perform the Review
+
+1. Go to **Change Management > Change Requests**, 
+2. Within the list you will see your **Change Request** with a status of **Needs Review**.
+3. Click on your **Change Request**.
+
+You will now need to add the require review to your **Change Request** to allow the status to be marked as **Approved**. 
+
+1. View (at a high level) the changes by clicking **Changes**.
+2. Click on the **Add Review** button (right hand side)
+3. Select **Approved** as the **Status**. 
+4. Click **Create**.
+
+You will now see the status of the **Change Request** has changed to **Approved**.
+
 ### Task 5 – Merge the Changes
 
-1. With the change request now approved, click **Merge** or **Commit Changes**.
-2. Confirm the merge operation.
-3. Switch to the **main** branch.
-4. Navigate to **IPAM > Prefixes** and verify that **10.0.0.0/24** now exists.
+1. With the change request now approved, click **Merge**
+2. Enable **Commit Changes**.
+3. Click **Merge Branch**.
 
 Your changes have now been added to the main branch after enforcing change review through the Change Management feature.
 
-> [!TIP]
-> Change Management policies can be customized with multiple rules, required reviewers, and automatic checks to match your organization's governance requirements.

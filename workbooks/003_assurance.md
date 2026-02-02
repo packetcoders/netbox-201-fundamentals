@@ -34,7 +34,6 @@ The following prerequisites are required before beginning these exercises:
 > [!NOTE]
 > Your username and password would have been supplied to you previously.
 
----
 
 ## Exercise 1: Review Deviations
 
@@ -65,7 +64,7 @@ In this exercise, you will explore the Assurance interface and understand how de
 > [!TIP]
 > Understanding deviation details helps you make informed decisions about which data to accept and which to reject.
 
----
+
 
 ## Exercise 2: Apply Deviations to a Branch
 
@@ -96,7 +95,7 @@ In this exercise, you will create a branch for the discovered data and apply the
 > [!NOTE]
 > Applying deviations to a branch stages the changes but does not merge them into main. The changes must still go through the merge and approval process.
 
----
+
 
 ## Exercise 3: Merge Changes to Main
 
@@ -156,7 +155,7 @@ You should receive a message indicating that you cannot merge because no change 
 > [!TIP]
 > After a successful merge, you can delete the feature branch if it is no longer needed.
 
----
+
 
 ## Exercise 4: Validate Imported Data
 
@@ -189,7 +188,7 @@ Each tenant shows the objects that were imported using that specific method. For
 
 </details>
 
----
+
 
 ## Summary
 
