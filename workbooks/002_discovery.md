@@ -54,7 +54,7 @@ In this task we will confirm the Diode target and client credentials which will 
 3. Add a **Client Name** of **discovery_credentials**.
 4. Copy the **Client ID** and **Client Secret**.
 
-### Task 4 - Setting Up Discovery Enviornment
+### Task 3 - Setting Up Discovery Enviornment
 
 1. Go to your terminal environment.
 2. Go to the file name **.env** and add your diode target and client credentials. 
@@ -67,7 +67,7 @@ CLIENT_ID=your-client-id
 CLIENT_SECRET=your-client-secret
 ```
 
-### Task 3 – Creating Devices Using Diode SDK
+### Task 4 – Creating Devices Using Diode SDK
 
 In this task, you will use the Diode Python SDK to create 3 devices within your NetBox instance.
 
@@ -123,7 +123,7 @@ No. The data is not directly visible in the branch either.
 
 </details>
 
-**Question**: Where are the changes, and why are they not shown in main or the <b>imported_via_diode</b> branch?
+**Question**: Where are the changes, and why are they not shown in <b>main</b> or the <b>imported_via_diode</b> branch?
 
 <details>
 <summary><b>Answer</b></summary>
@@ -141,7 +141,7 @@ If Assurance was not enabled, the changes would be placed directly into the bran
 
 </details>
 
-### Task 3 – Import Data from Excel
+### Task 5 – Import Data from Excel
 
 In this task, you will use the Diode SDK to import device data from an Excel spreadsheet into your NetBox instance.
 
@@ -345,16 +345,17 @@ After 20-30 seconds you will see a message similar to the following to show that
 
 ## Summary
 
-In this workbook we have imported data into NetBox using the Diode SDK and the NetBox Agents.
-And as we have mentioned all of the ingested data will not be within the Assurance section of NetBox pending review.
+In this workbook we have imported data into NetBox using the Diode SDK and Agents. A few takeawy points:
+- All data now lives in NetBox Assurance, pending review
+- The `imported_via_diode` branch was used to route and isolate all imports
+- The `imported_via_diode` branch is no longer used
 
-To help us indify our data we have marked each import using the app-name and agent-name fields.
+Additionally:
+- Each import is tagged with an app-name to identify the data source
+- SDK-based imports use a defined app-name
+- Agent-based imports automatically populate the relevant source name
 
 | field name | value |  import type
 | --- | --- | --- |
 | app-name | diode-sdk-simple | Diode SDK via diode_sdk_simple_create.py |
 | app-name | diode-sdk-excel | Diode SDK via diode_sdk_import_excel.py |
-| app-name | device-agent | NetBox Device Agent via device_agent.yaml |
-| app-name | network-agent | NetBox Network Agent via network_agent.yaml |
-
-
