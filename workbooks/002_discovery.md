@@ -47,7 +47,6 @@ In this task we will confirm the Diode target and client credentials which will 
 1. Navigate to **Diode / Settings** in the left-hand navigation.
 2. Take note of the **Diode target**.
 
-
 **Client Credentials**
 
 1. Navigate to **Diode / Client Credentials** in the left-hand navigation.
@@ -55,24 +54,28 @@ In this task we will confirm the Diode target and client credentials which will 
 3. Add a **Client Name** of **discovery_credentials**.
 4. Copy the **Client ID** and **Client Secret**.
 
+### Task 4 - Setting Up Discovery Enviornment
 
-### Task 2 – Create Devices Using Diode SDK
+1. Go to your terminal environment.
+2. Go to the file name **.env** and add your diode target and client credentials. 
+3. For example:
 
-In this task, you will review and modify a Python script that uses the Diode SDK to create devices.
+`.env`
+```
+DIODE_TARGET=grpcs://packetcoders.cloud.netboxapp.com/diode
+CLIENT_ID=your-client-id
+CLIENT_SECRET=your-client-secret
+```
 
-1. Open the file `diode_sdk_import_create.py` in your code editor.
+### Task 3 – Creating Devices Using Diode SDK
+
+In this task, you will use the Diode Python SDK to create 3 devices within your NetBox instance.
+
+1. Open the file `sdk/diode_sdk_import_create.py` in your code editor.
 2. Review the existing code structure that creates device objects.
-3. Update the script to create **three** devices total. Add the following device definitions:
+3. Update the script to create **three** devices total, by adding the following device definitions:
 
 ```python
-device_1 = Device(
-    name="leaf-01",
-    device_type="vEOS",
-    site="lab",
-    role="leaf",
-    manufacturer="Arista",
-    tenant=TENANT
-)
 device_2 = Device(
     name="leaf-02",
     device_type="vEOS",
@@ -95,8 +98,10 @@ device_3 = Device(
 5. Run the script from the terminal:
 
 ```bash
-python diode_sdk_import_create.py
+uv run sdk/diode_sdk_simple_create.py
 ```
+
+You show now see the terminal return: `Devices ingested successfully`.
 
 6. Return to NetBox and answer the following questions.
 
@@ -109,7 +114,7 @@ No. The data has not been added to the main branch.
 
 </details>
 
-**Question**: Is the imported data showing within the imported_via_diode branch?
+**Question**: Is the imported data showing within the <b>imported_via_diode</b> branch?
 
 <details>
 <summary><b>Answer</b></summary>
@@ -118,7 +123,7 @@ No. The data is not directly visible in the branch either.
 
 </details>
 
-**Question**: Where are the changes, and why are they not shown in main or the imported_via_diode branch?
+**Question**: Where are the changes, and why are they not shown in main or the <b>imported_via_diode</b> branch?
 
 <details>
 <summary><b>Answer</b></summary>
@@ -132,17 +137,25 @@ The data is held within the <b>Assurance</b> section of NetBox to be approved an
 <details>
 <summary><b>Answer</b></summary>
 <br>
-If Assurance was not enabled, the changes would be placed directly into the branch set within the Diode plugin settings and would show as "changes ahead" ready to be merged.
+If Assurance was not enabled, the changes would be placed directly into the branch set within the Diode plugin settings and would show as "changes ahead" within the configured branch.
 
 </details>
 
 ### Task 3 – Import Data from Excel
 
-In this task, you will use the Diode SDK to import device data from an Excel spreadsheet.
+In this task, you will use the Diode SDK to import device data from an Excel spreadsheet into your NetBox instance.
 
-1. Open the file `diode_sdk_import_excel.py` in your code editor.
-2. Review the script to understand how it reads the Excel file and creates device objects.
-3. Locate the line where the site is assigned to each device. It should look similar to:
+1. View the spreadsheet, `devices.xlsx`, by running the command:
+
+```
+uv run python -c "import pandas as p;print(p.read_excel('devices.xlsx').to_string(index=False))"
+```
+
+2. Open the file `sdk/diode_sdk_import_excel.py` in your code editor.
+3. Review the script. In the script note:
+  - the reading of the excel spreadsheet.
+  - the looping over the data within the spreadsheet
+4. Locate the line where the site is assigned to each device. It should look similar to:
 
 ```python
 site=row.site,
@@ -168,77 +181,180 @@ You would need to update the filename in the script where the Excel file is load
 6. Run the script from the terminal:
 
 ```bash
-python diode_sdk_import_excel.py
+uv run python sdk/diode_sdk_import_excel.py
 ```
 
-7. Verify that the script completes without errors.
+7. You should see the following response:
+```
+Adding devices:
+  -- Device: RTR001
+  -- Device: RTR002
+  -- Device: RTR003
+  -- Device: RTR004
+  -- Device: RTR005
+  -- Device: RTR006
+  -- Device: RTR007
+  -- Device: RTR008
+  -- Device: RTR009
+  -- Device: RTR010
+  -- Device: RTR011
+  -- Device: RTR012
+  -- Device: RTR013
+  -- Device: RTR014
+  -- Device: RTR015
+  -- Device: RTR016
+  -- Device: RTR017
+  -- Device: RTR018
+  -- Device: RTR019
+  -- Device: RTR020
+Ingesting devices...
+Devices ingested successfully
+```
 
 > [!NOTE]
 > The imported data will be held in Assurance for review. In Workbook 3, you will learn how to review and apply this data.
 
 
 
-## Exercise 2: Working with Discovery Agents
+## Exercise 3: Working with NetBox Network Discovery Agents
 
-In this exercise, you will configure and run Discovery Agents to automatically discover network devices and import their data into NetBox.
+In this exercise, you will configure and run the Network Discovery Agent to automatically discover network devices and import their IP data into NetBox.
 
-### Task 1 – Review the Network Discovery Agent Configuration
+### Task 1 – Setup the Network Discovery Agent Configuration
 
-1. Open the file `network_agent.yaml` in your code editor.
-2. Review the configuration structure, paying attention to:
-   - Target scope/IP ranges
-   - Authentication credentials
-   - Discovery parameters
+1. Open the file `agents/network_agent.yaml` in your code editor.
+2. Replace the current Diode target with the target you previously noted from your NetBox instance:
 
-3. Understand how the agent determines which devices to discover.
+```
+orb:
+  config_manager:
+    active: local
+  backends:
+    device_discovery:
+      port: 22
+    common:
+      diode:
+        target: <add_your_diode_target> <-----------
+```
 
-### Task 2 – Add a Device to the Discovery Scope
+### Task 2 – Review the Network Discovery Agent Configuration
 
-1. In the `network_agent.yaml` file, locate the scope or targets section.
+1. Within the configuration file: `agents/network_agent.yaml`.
+2. Review the configuration file and note the following:
+   - The authentication credentails, and the variable syntax `${VARIABLE_NAME}`.
+   - The discovery scope.
+   - The discovery default parameters. Such as site and tenant.
+
+### Task 3 – Run the Network Discovery Agent
+
+1. Run the agent from the terminal, using Docker, by running the following command:
+
+```bash
+docker run --rm \
+  -v ./agents:/opt/orb/ \
+  -e DIODE_CLIENT_ID="${DIODE_CLIENT_ID}" \
+  -e DIODE_CLIENT_SECRET="${DIODE_CLIENT_SECRET}" \
+  netboxlabs/orb-agent:2.6.0 run -c /opt/orb/network_agent.yaml
+```
+
+After 20-30 seconds you will see a message similar to the following to show that the ingestion was successful:
+```
+{"time":"2026-02-03T10:36:08.605409192Z","level":"INFO","msg":"discovery complete","backend":"network_discovery","hosts_found":"10","policy":"discovery_1"}
+{"time":"2026-02-03T10:36:08.749994562Z","level":"INFO","msg":"entities ingested successfully","backend":"network_discovery","policy":"discovery_1"}
+```
+
+2. Stop the agent via `Ctrl+C`.
+
+> [!NOTE]
+> The imported data will be held in Assurance for review. In Workbook 3, you will learn how to review and apply this data.
+
+
+## Exercise 4: Working with NetBox Device Discovery Agents 
+
+In this exercise, you will configure and run the Device Discovery Agent to automatically ingest the various attrinbutes related to a device, such as IP addresses, etc.
+
+### Task 1 – Setup the Device Discovery Agent Configuration
+
+1. Open the file `agents/device_agent.yaml` in your code editor.
+2. Replace the current Diode target with the target you previously noted from your NetBox instance:
+
+```
+orb:
+  config_manager:
+    active: local
+  backends:
+    device_discovery:
+      port: 22
+    common:
+      diode:
+        target: <add_your_diode_target> <-----------
+...
+```
+
+### Task 2 – Review the Device Discovery Agent Configuration
+
+1. Within the configuration file: `agents/device_agent.yaml`.
+2. Review the configuration file and note the following:
+   - The authentication credentails, and the variable syntax `${VARIABLE_NAME}`.
+   - The discovery scope.
+   - The discovery default parameters. Such as site and tenant.
+
+### Task 3 – Add a Device to the Discovery Scope
+
+1. In the `device_agent.yaml` file, locate the scope section.
 2. Add another device to the scope so that the agent will discover **172.29.154.102**.
 3. The configuration should look similar to:
 
 ```yaml
-targets:
-  - 172.29.154.101
-  - 172.29.154.102
+        scope:
+          - driver: eos
+            hostname: "172.29.163.101"
+            username: "admin"
+            password: ${DEVICE_PASSWORD}
+          - driver: eos
+            hostname: "172.29.163.102"
+            username: "admin"
+            password: ${DEVICE_PASSWORD}
 ```
 
-4. Save the configuration file.
-5. Run the discovery agent from the terminal:
+### Task 4 – Run the Device Discovery Agent
+
+1. Run the agent from the terminal, using Docker, by running the following command:
 
 ```bash
-task run-network-agent
+docker run --rm \
+  -v ./agents:/opt/orb/ \
+  -e DIODE_CLIENT_ID="${DIODE_CLIENT_ID}" \
+  -e DIODE_CLIENT_SECRET="${DIODE_CLIENT_SECRET}" \
+  -e DEVICE_PASSWORD="${DEVICE_PASSWORD}" \
+  netboxlabs/orb-agent:2.6.0 run -c /opt/orb/device_agent.yaml
 ```
 
-   Or use the appropriate command for your environment.
+After 20-30 seconds you will see a message similar to the following to show that the ingestion was successful:
 
-6. Observe the output and confirm you receive a success message.
+```
+{"time":"2026-02-03T11:22:45.511093459Z","level":"INFO","msg":"Hostname 172.29.163.101: Successful ingestion","backend":"device_discovery","module":"device_discovery.client"}
+{"time":"2026-02-03T11:22:45.511360424Z","level":"INFO","msg":"Job \"PolicyRunner.run (trigger: date[2026-02-03 11:22:43 UTC], next run at: 2026-02-03 11:22:43 UTC)\" executed successfully","backend":"device_discovery","module":"apscheduler.executors.default"}
+```
 
-> [!WARNING]
-> If the discovery fails, check that the target device is reachable and that the credentials in the configuration are correct.
-
-7. Navigate to NetBox.
-
-**Question**: Can you see the imported devices in NetBox immediately?
-
-<details>
-<summary><b>Answer</b></summary>
-<br>
-No. Because Assurance is enabled, the discovered devices are held for review before being applied to any branch. You will not see them in the device list until they are approved through the Assurance workflow.
-
-</details>
+2. Stop the agent via `Ctrl+C`.
 
 > [!NOTE]
-> In Workbook 3, you will learn how to work with the Assurance feature to review and apply all the data imported in this workbook.
+> The imported data will be held in Assurance for review. In Workbook 3, you will learn how to review and apply this data.
 
 
 ## Summary
 
-In this workbook, you have learned how to:
-- Configure a dedicated branch for Diode imports
-- Use the Diode SDK to create devices programmatically
-- Import device data from Excel spreadsheets
-- Configure Discovery Agents to auto-discover network devices
+In this workbook we have imported data into NetBox using the Diode SDK and the NetBox Agents.
+And as we have mentioned all of the ingested data will not be within the Assurance section of NetBox pending review.
 
-All imported data is now held in the Assurance queue awaiting review. Continue to **Workbook 3: Assurance** to learn how to review, approve, and apply the discovered data.
+To help us indify our data we have marked each import using the app-name and agent-name fields.
+
+| field name | value |  import type
+| --- | --- | --- |
+| app-name | diode-sdk-simple | Diode SDK via diode_sdk_simple_create.py |
+| app-name | diode-sdk-excel | Diode SDK via diode_sdk_import_excel.py |
+| app-name | device-agent | NetBox Device Agent via device_agent.yaml |
+| app-name | network-agent | NetBox Network Agent via network_agent.yaml |
+
+

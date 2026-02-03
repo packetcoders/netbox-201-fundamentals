@@ -20,7 +20,7 @@ orb:
             tenant: "Network Discovery Agent"
         scope:
           targets:
-            - 172.29.154.0/24
+            - 172.29.163.0/24
           fast_mode: True     # Scan fewer ports than the default scan
           max_retries: 0      # Caps number of port scan probe retransmissions
 

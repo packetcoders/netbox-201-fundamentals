@@ -20,7 +20,7 @@ orb:
             tenant: "Network Discovery Agent"
         scope:
           - driver: eos
-            hostname: "172.29.154.101"
+            hostname: "172.29.163.101"
             username: "admin"
             password: ${DEVICE_PASSWORD}
 
