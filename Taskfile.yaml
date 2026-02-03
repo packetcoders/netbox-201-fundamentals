@@ -9,6 +9,18 @@ tasks:
       - task --list-all
     silent: true
 
+  sdk_excel:
+    cmds:
+      - uv run sdk/diode_sdk_import_excel.py
+
+  sdk_simple:
+    cmds:
+      - uv run sdk/diode_sdk_simple_create.py
+
+  view_spreadsheet:
+    cmds:
+      - uv run python -c "import pandas as p;print(p.read_excel('devices.xlsx').to_string(index=False))"
+
   network_agent:
     cmds:
       - |
@@ -27,15 +39,3 @@ tasks:
           -e DIODE_CLIENT_SECRET="${DIODE_CLIENT_SECRET}" \
           -e DEVICE_PASSWORD="${DEVICE_PASSWORD}" \
           netboxlabs/orb-agent:2.6.0 run -c /opt/orb/device_agent.yaml
-
-  sdk_excel:
-    cmds:
-      - uv run sdk/diode_sdk_import_excel.py
-
-  sdk_simple:
-    cmds:
-      - uv run sdk/diode_sdk_simple_create.py
-
-  view_spreadsheet:
-    cmds:
-      - uv run python -c "import pandas as p;print(p.read_excel('devices.xlsx').to_string(index=False))"
