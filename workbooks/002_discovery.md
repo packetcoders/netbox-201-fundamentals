@@ -216,7 +216,7 @@ Devices ingested successfully
 
 
 
-## Exercise 3: Working with NetBox Network Discovery Agents
+## Exercise 2: Working with NetBox Network Discovery Agents
 
 In this exercise, you will configure and run the Network Discovery Agent to automatically discover network devices and import their IP data into NetBox.
 
@@ -269,7 +269,7 @@ After 20-30 seconds you will see a message similar to the following to show that
 > The imported data will be held in Assurance for review. In Workbook 3, you will learn how to review and apply this data.
 
 
-## Exercise 4: Working with NetBox Device Discovery Agents 
+## Exercise 3: Working with NetBox Device Discovery Agents 
 
 In this exercise, you will configure and run the Device Discovery Agent to automatically ingest the various attrinbutes related to a device, such as IP addresses, etc.
 

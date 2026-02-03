@@ -211,7 +211,7 @@ This indicates that the Change Management policy is enforcing change management 
 > [!NOTE]
 > In a real environment, the reviewer would typically be a different person than the one who made the changes.
 
-### Task 5 - Perform the Review
+### Task 6 - Perform the Review
 
 1. Go to **Change Management > Change Requests**, 
 2. Within the list you will see your **Change Request** with a status of **Needs Review**.
@@ -226,7 +226,7 @@ You will now need to add the require review to your **Change Request** to allow 
 
 You will now see the status of the **Change Request** has changed to **Approved**.
 
-### Task 5 – Merge the Changes
+### Task 7 – Merge the Changes
 
 1. With the change request now approved, click **Merge**
 2. Enable **Commit Changes**.
