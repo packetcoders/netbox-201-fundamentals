@@ -247,7 +247,13 @@ orb:
 
 ### Task 3 – Run the Network Discovery Agent
 
-1. Run the agent from the terminal, using Docker, by running the following command:
+1. Before you run the agent, you will need to load your environment variables from `.env` into your shell. To do this run the following:
+
+```
+export $(grep -v '^#' .env | xargs) && echo "✅ .env loaded"
+```
+
+2. Run the agent from the terminal, using Docker, by running the following command:
 
 ```bash
 docker run --rm \
@@ -263,7 +269,7 @@ After 20-30 seconds you will see a message similar to the following to show that
 {"time":"2026-02-03T10:36:08.749994562Z","level":"INFO","msg":"entities ingested successfully","backend":"network_discovery","policy":"discovery_1"}
 ```
 
-2. Stop the agent via `Ctrl+C`.
+3. Stop the agent via `Ctrl+C`.
 
 > [!NOTE]
 > The imported data will be held in Assurance for review. In Workbook 3, you will learn how to review and apply this data.
@@ -319,7 +325,13 @@ orb:
 
 ### Task 4 – Run the Device Discovery Agent
 
-1. Run the agent from the terminal, using Docker, by running the following command:
+1. Before you run the agent, you will need to load your environment variables from `.env` into your shell. To do this run the following:
+
+```
+export $(grep -v '^#' .env | xargs) && echo "✅ .env loaded"
+```
+
+2. Run the agent from the terminal, using Docker, by running the following command:
 
 ```bash
 docker run --rm \
@@ -337,7 +349,7 @@ After 20-30 seconds you will see a message similar to the following to show that
 {"time":"2026-02-03T11:22:45.511360424Z","level":"INFO","msg":"Job \"PolicyRunner.run (trigger: date[2026-02-03 11:22:43 UTC], next run at: 2026-02-03 11:22:43 UTC)\" executed successfully","backend":"device_discovery","module":"apscheduler.executors.default"}
 ```
 
-2. Stop the agent via `Ctrl+C`.
+3. Stop the agent via `Ctrl+C`.
 
 > [!NOTE]
 > The imported data will be held in Assurance for review. In Workbook 3, you will learn how to review and apply this data.
