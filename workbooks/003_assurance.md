@@ -197,8 +197,11 @@ This tenant was not created as we ignored the deviations from this import. Resul
 You have successfully:
 
 ✅ Isolated changes using NetBox branching
+
 ✅ Enforced review policies with Change Management before merge
+
 ✅ Ingested data from multiple sources via NetBox Discovery and its Diode SDK and Discovery Agents
+
 ✅ Used NetBox Assurance to review deviations and selectively apply approved changes
 
 
