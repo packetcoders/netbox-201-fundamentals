@@ -71,7 +71,7 @@ CLIENT_SECRET=your-client-secret
 
 In this task, you will use the Diode Python SDK to create 3 devices within your NetBox instance.
 
-1. Open the file `sdk/diode_sdk_import_create.py` in your code editor.
+1. Open the file `sdk/diode_sdk_simple_create.py` in your code editor.
 2. Review the existing code structure that creates device objects.
 3. Update the script to create **three** devices total, by adding the following device definitions:
 
