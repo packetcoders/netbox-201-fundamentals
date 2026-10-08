@@ -25,7 +25,8 @@ tasks:
     cmds:
       - |
         docker run --rm \
-          --env-file .env \
+          --env DIODE_CLIENT_ID \
+          --env DIODE_CLIENT_SECRET \
           -v ./agents:/opt/orb/ \
           netboxlabs/orb-agent:2.6.0 run -c /opt/orb/network_agent.yaml
 
@@ -33,6 +34,8 @@ tasks:
     cmds:
       - |
         docker run --rm \
-          --env-file .env \
+          --env DIODE_CLIENT_ID \
+          --env DIODE_CLIENT_SECRET \
+          --env DEVICE_PASSWORD \
           -v ./agents:/opt/orb/ \
           netboxlabs/orb-agent:2.6.0 run -c /opt/orb/device_agent.yaml

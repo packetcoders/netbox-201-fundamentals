@@ -57,15 +57,18 @@ In this task we will confirm the Diode target and client credentials which will 
 ### Task 3 - Setting Up Discovery Enviornment
 
 1. Go to your terminal environment.
-2. Go to the file name **.env** and add your diode target and client credentials. 
+2. Open the `.env` file in the repository root and add your Diode target, client credentials, and the device password provided for the lab.
 3. For example:
 
 `.env`
 ```
 DIODE_TARGET=grpcs://packetcoders.cloud.netboxapp.com/diode
-CLIENT_ID=your-client-id
-CLIENT_SECRET=your-client-secret
+DIODE_CLIENT_ID=your-client-id
+DIODE_CLIENT_SECRET=your-client-secret
+DEVICE_PASSWORD=your-device-password
 ```
+
+Both SDK scripts and the agent tasks use `DIODE_CLIENT_ID` and `DIODE_CLIENT_SECRET`. The agent tasks in [Taskfile.yaml](../Taskfile.yaml) load `.env` and pass the credentials to Docker. The Device Discovery Agent also requires `DEVICE_PASSWORD` for Exercise 3.
 
 ### Task 4 – Creating Devices Using Diode SDK
 
@@ -94,8 +97,18 @@ device_3 = Device(
 )
 ```
 
-4. Save the script.
-5. Run the script from the terminal:
+4. Replace the existing `response = client.ingest(...)` line with the following to ingest all three devices. Keep this call inside the `with DiodeClient(...) as client:` block, after the device definitions:
+
+```python
+    response = client.ingest(entities=[
+        Entity(device=device_1),
+        Entity(device=device_2),
+        Entity(device=device_3),
+    ])
+```
+
+5. Save the script.
+6. Run the script from the terminal:
 
 ```bash
 uv run sdk/diode_sdk_simple_create.py
@@ -103,7 +116,7 @@ uv run sdk/diode_sdk_simple_create.py
 
 You show now see the terminal return: `Devices ingested successfully`.
 
-6. Return to NetBox and answer the following questions.
+7. Return to NetBox and answer the following questions.
 
 **Question**: Has the imported data been added to the main branch?
 
@@ -247,13 +260,11 @@ orb:
 
 ### Task 3 – Run the Network Discovery Agent
 
-1. Run the agent from the terminal, using Docker, by running the following command:
+1. Open [Taskfile.yaml](../Taskfile.yaml) in the repository root and find the `network_agent` task. Review the Docker run command under its `cmds` section.
+2. From the repository root, run the task:
 
 ```bash
-docker run --rm \
-  --env-file .env \
-  -v ./agents:/opt/orb/ \
-  netboxlabs/orb-agent:2.6.0 run -c /opt/orb/network_agent.yaml
+task network_agent
 ```
 
 After 20-30 seconds you will see a message similar to the following to show that the ingestion was successful:
@@ -318,13 +329,11 @@ orb:
 
 ### Task 4 – Run the Device Discovery Agent
 
-1. Run the agent from the terminal, using Docker, by running the following command:
+1. Open [Taskfile.yaml](../Taskfile.yaml) in the repository root and find the `device_agent` task. Review the Docker run command under its `cmds` section.
+2. From the repository root, run the task:
 
 ```bash
-docker run --rm \
-  --env-file .env \
-  -v ./agents:/opt/orb/ \
-  netboxlabs/orb-agent:2.6.0 run -c /opt/orb/device_agent.yaml
+task device_agent
 ```
 
 After 20-30 seconds you will see a message similar to the following to show that the ingestion was successful:
@@ -334,7 +343,7 @@ After 20-30 seconds you will see a message similar to the following to show that
 {"time":"2026-02-03T11:22:45.511360424Z","level":"INFO","msg":"Job \"PolicyRunner.run (trigger: date[2026-02-03 11:22:43 UTC], next run at: 2026-02-03 11:22:43 UTC)\" executed successfully","backend":"device_discovery","module":"apscheduler.executors.default"}
 ```
 
-2. Stop the agent via `Ctrl+C`.
+3. Stop the agent via `Ctrl+C`.
 
 > [!NOTE]
 > The imported data will be held in Assurance for review. In Workbook 3, you will learn how to review and apply this data.

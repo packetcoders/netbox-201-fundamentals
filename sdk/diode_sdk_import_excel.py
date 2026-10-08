@@ -14,8 +14,8 @@ def main():
         app_name="diode-sdk-excel",
         app_version="0.1.0",
         target=os.getenv("DIODE_TARGET"),
-        client_id=os.getenv("CLIENT_ID"),
-        client_secret=os.getenv("CLIENT_SECRET"),
+        client_id=os.getenv("DIODE_CLIENT_ID"),
+        client_secret=os.getenv("DIODE_CLIENT_SECRET"),
     ) as client:
 
         entities = []

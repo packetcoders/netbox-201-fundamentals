@@ -8,16 +8,16 @@ load_dotenv(".env")
 APP_NAME = "diode-sdk-simple"
 APP_VERSION = "0.1.0"
 DIODE_TARGET = os.getenv("DIODE_TARGET")
-CLIENT_ID = os.getenv("CLIENT_ID")
-CLIENT_SECRET = os.getenv("CLIENT_SECRET")
+DIODE_CLIENT_ID = os.getenv("DIODE_CLIENT_ID")
+DIODE_CLIENT_SECRET = os.getenv("DIODE_CLIENT_SECRET")
 TENANT = "Diode SDK - Simple Device Creation"
 
 with DiodeClient(
     app_name=APP_NAME,
     app_version=APP_VERSION,
     target=DIODE_TARGET,
-    client_id=CLIENT_ID,
-    client_secret=CLIENT_SECRET,
+    client_id=DIODE_CLIENT_ID,
+    client_secret=DIODE_CLIENT_SECRET,
 ) as client:
 
     device_1 = Device(

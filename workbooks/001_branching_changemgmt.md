@@ -22,7 +22,7 @@ Please ensure you can access your NetBox instance using the URL and credentials 
 
 ## Exercise 1: Working with Branches
 
-In this exercise, you will create a branch, isolate changes to that branch, review the differences, and then merge the changes into the main branch. The key concept is isolating changes before they affect production data.
+In this exercise, you will create a branch, isolate changes to that branch, review the differences, and then attempt to merge the changes into the main branch. The key concept is isolating changes before they affect production data.
 
 ### Task 1 – Create a Branch
 
@@ -115,21 +115,21 @@ Before merging your changes, you should sync the latest changes from main into y
 4. Confirm that the "Changes Behind" count is now zero (note: you may need to refresh the page).
 5. Go to **Devices > Devices** and select **leaf2**. Confirm the description shows **Example Description**.
 
-### Task 8 – Merge the Feature Branch
+### Task 8 – Attempt to Merge the Feature Branch
 
 1. From the **add-device** branch details page, click **Merge**.
-2. Click the **commit changes** button, Leave the Merge Strategy as **Iterative** and click **Merge**.
-3. Switch to the **main** branch and verify that **leaf3** now exists.
+2. Enable **Commit Changes** and leave the **Merge Strategy** as **Iterative**.
+3. Observe that the **Merge Branch** button is greyed out.
 
-> [!TIP]
-> After a successful merge, the feature branch can be deleted if no longer needed.
+> [!NOTE]
+> With the Change Management plugin installed, an approved change request is required before merging. Without this plugin, **Merge Branch** would be clickable at this point. Therefore, leave **add-device** unmerged. We will continue with the theory section of Change Management.
 
 
 
 
 ## Exercise 2: Working with Change Management
 
-In the previous exercise, there were no controls over who could merge or review changes. Change Management adds governance to the branching workflow by requiring approvals before merges can occur.
+In the previous exercise, Change Management blocked the merge because no change request had been approved. In this exercise, you will configure a policy and complete the approval workflow for a new branch.
 
 ### Task 1 – Create a Change Management Policy
 
