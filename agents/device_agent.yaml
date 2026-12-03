@@ -17,7 +17,8 @@ orb:
           # schedule: "* * * * *"
           defaults:
             site: "London"
-            tenant: "Network Discovery Agent"
+            role: "spine"
+            tenant: "Device Discovery Agent"
         scope:
           - driver: eos
             hostname: "172.29.163.101"

@@ -118,8 +118,8 @@ Before merging your changes, you should sync the latest changes from main into y
 ### Task 8 – Attempt to Merge the Feature Branch
 
 1. From the **add-device** branch details page, click **Merge**.
-2. Enable **Commit Changes** and leave the **Merge Strategy** as **Iterative**.
-3. Observe that the **Merge Branch** button is greyed out.
+2. Leave the **Merge Strategy** as **Iterative**.
+3. Observe that **Commit Changes** is greyed out, so the branch can't be merged.
 
 > [!NOTE]
 > With the Change Management plugin installed, an approved change request is required before merging. Without this plugin, **Merge Branch** would be clickable at this point. Therefore, leave **add-device** unmerged. We will continue with the theory section of Change Management.
@@ -133,7 +133,7 @@ In the previous exercise, Change Management blocked the merge because no change 
 
 ### Task 1 – Create a Change Management Policy
 
-First, you will create a rule, then create a policy that uses that rule.
+First, you will create a policy, then create a rule that belongs to it.
 
 1. Navigate to **Change Management > Policies** and click **+ Add**.
 2. Create a new policy:
@@ -156,7 +156,8 @@ First, you will create a rule, then create a policy that uses that rule.
    | Policy  | Select the **Standard Review Policy** |
    | Name    | Enter **Approval Team 1** |
    | Enabled    | Enabled |
-   | Reviewers | Select **Admin** |
+   | Minimum reviews | Enter **1** |
+   | Reviewers | Select **your own user** (the one you are logged in as) |
 3. Click **Create** to save the rule.
 
 
@@ -206,7 +207,7 @@ This indicates that the Change Management policy is enforcing change management 
 | Policy  | Select **Standard Review Policy** |
 | Branch  | Select **add-prefix** |
 | Status  | Select **Needs Review** |
-| Priority | Select **Normal** |
+| Priority | Select **Medium** |
 
 > [!NOTE]
 > In a real environment, the reviewer would typically be a different person than the one who made the changes.
@@ -228,7 +229,7 @@ You will now see the status of the **Change Request** has changed to **Approved*
 
 ### Task 7 – Merge the Changes
 
-1. With the change request now approved, click **Merge**
+1. With the change request now approved, go to **Branching > Branches**, select **add-prefix** and click **Merge**
 2. Enable **Commit Changes**.
 3. Click **Merge Branch**.
 
