@@ -137,7 +137,7 @@ In other words you cannot merge because no change request has been approved. The
 | Policy  | Select **Standard Review Policy** |
 | Branch  | Select **nb_assurance_applied_deviations** |
 | Status  | Select **Needs Review** |
-| Priority | Select **Normal** |
+| Priority | Select **Medium** |
 
 
 

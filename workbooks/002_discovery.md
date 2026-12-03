@@ -57,18 +57,18 @@ In this task we will confirm the Diode target and client credentials which will 
 ### Task 3 - Setting Up the Discovery Environment
 
 1. Go to your terminal environment.
-2. Open the `.env` file in the repository root and add your Diode target, client credentials, and the device password provided for the lab.
-3. For example:
+2. Open the `.env` file in the repository root. The device password for the lab is already filled in.
+3. Replace the three `###` values with your Diode target and the client credentials from Task 2. Leave `DEVICE_PASSWORD` as it is. For example:
 
 `.env`
 ```
 DIODE_TARGET=grpcs://packetcoders.cloud.netboxapp.com/diode
 DIODE_CLIENT_ID=your-client-id
 DIODE_CLIENT_SECRET=your-client-secret
-DEVICE_PASSWORD=your-device-password
+DEVICE_PASSWORD=(already set)
 ```
 
-Both SDK scripts and the agent tasks use `DIODE_CLIENT_ID` and `DIODE_CLIENT_SECRET`. The agent tasks in [Taskfile.yaml](../Taskfile.yaml) load `.env` and pass the credentials to Docker. The Device Discovery Agent also requires `DEVICE_PASSWORD` for Exercise 3.
+Both SDK scripts and the agent tasks use `DIODE_CLIENT_ID` and `DIODE_CLIENT_SECRET`. The agent tasks in [Taskfile.yaml](../Taskfile.yaml) load `.env` and pass the credentials to Docker. The Device Discovery Agent also uses `DEVICE_PASSWORD` in Exercise 3.
 
 ### Task 4 – Creating Devices Using Diode SDK
 

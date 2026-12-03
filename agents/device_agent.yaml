@@ -17,7 +17,7 @@ orb:
           # schedule: "* * * * *"
           defaults:
             site: "London"
-            role: "spine"
+            role: "Spine"
             tenant: "Device Discovery Agent"
         scope:
           - driver: eos
