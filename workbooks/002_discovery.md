@@ -54,7 +54,7 @@ In this task we will confirm the Diode target and client credentials which will 
 3. Add a **Client Name** of **discovery_credentials**.
 4. Copy the **Client ID** and **Client Secret**.
 
-### Task 3 - Setting Up Discovery Enviornment
+### Task 3 - Setting Up the Discovery Environment
 
 1. Go to your terminal environment.
 2. Open the `.env` file in the repository root and add your Diode target, client credentials, and the device password provided for the lab.
@@ -79,22 +79,22 @@ In this task, you will use the Diode Python SDK to create 3 devices within your 
 3. Update the script to create **three** devices total, by adding the following device definitions:
 
 ```python
-device_2 = Device(
-    name="leaf-02",
-    device_type="vEOS",
-    site="lab",
-    role="leaf",
-    manufacturer="Arista",
-    tenant=TENANT
-)
-device_3 = Device(
-    name="leaf-03",
-    device_type="vEOS",
-    site="lab",
-    role="leaf",
-    manufacturer="Arista",
-    tenant=TENANT
-)
+    device_2 = Device(
+        name="leaf-02",
+        device_type="vEOS",
+        site="London",
+        role="leaf",
+        manufacturer="Arista",
+        tenant=TENANT
+    )
+    device_3 = Device(
+        name="leaf-03",
+        device_type="vEOS",
+        site="London",
+        role="leaf",
+        manufacturer="Arista",
+        tenant=TENANT
+    )
 ```
 
 4. Replace the existing `response = client.ingest(...)` line with the following to ingest all three devices. Keep this call inside the `with DiodeClient(...) as client:` block, after the device definitions:
@@ -114,7 +114,7 @@ device_3 = Device(
 uv run sdk/diode_sdk_simple_create.py
 ```
 
-You show now see the terminal return: `Devices ingested successfully`.
+You should now see the terminal return: `Devices ingested successfully`.
 
 7. Return to NetBox and answer the following questions.
 
@@ -254,7 +254,7 @@ orb:
 
 1. Within the configuration file: `agents/network_agent.yaml`.
 2. Review the configuration file and note the following:
-   - The authentication credentails, and the variable syntax `${VARIABLE_NAME}`.
+   - The authentication credentials, and the variable syntax `${VARIABLE_NAME}`.
    - The discovery scope.
    - The discovery default parameters. Such as site and tenant.
 
@@ -281,7 +281,7 @@ After 20-30 seconds you will see a message similar to the following to show that
 
 ## Exercise 3: Working with NetBox Device Discovery Agents 
 
-In this exercise, you will configure and run the Device Discovery Agent to automatically ingest the various attrinbutes related to a device, such as IP addresses, etc.
+In this exercise, you will configure and run the Device Discovery Agent to automatically ingest the various attributes related to a device, such as IP addresses, etc.
 
 ### Task 1 – Setup the Device Discovery Agent Configuration
 
@@ -305,14 +305,14 @@ orb:
 
 1. Within the configuration file: `agents/device_agent.yaml`.
 2. Review the configuration file and note the following:
-   - The authentication credentails, and the variable syntax `${VARIABLE_NAME}`.
+   - The authentication credentials, and the variable syntax `${VARIABLE_NAME}`.
    - The discovery scope.
    - The discovery default parameters. Such as site and tenant.
 
 ### Task 3 – Add a Device to the Discovery Scope
 
 1. In the `device_agent.yaml` file, locate the scope section.
-2. Add another device to the scope so that the agent will discover **172.29.154.102**.
+2. Add another device to the scope so that the agent will discover **172.29.163.102** (spine2).
 3. The configuration should look similar to:
 
 ```yaml
@@ -351,7 +351,7 @@ After 20-30 seconds you will see a message similar to the following to show that
 
 ## Summary
 
-In this workbook we have imported data into NetBox using the Diode SDK and Agents. A few takeawy points:
+In this workbook we have imported data into NetBox using the Diode SDK and Agents. A few takeaway points:
 - All data now lives in NetBox Assurance, pending review
 - The `imported_via_diode` branch was used to route and isolate all imports
 - The `imported_via_diode` branch is no longer used

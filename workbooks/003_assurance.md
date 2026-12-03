@@ -33,12 +33,13 @@ In this workbook, you will review the deviations, apply them to a branch, comple
 
 In this exercise, you will explore the Assurance interface and understand how deviations represent the differences between discovered data and the current NetBox state.
 
-### Task 1 – Explore Deviation Types
+### Task 1 – Explore Active Deviations
 
-1. Navigate to **Assurance > *Deviation Types** in the NetBox menu.
-2. Within the UI you will see:
-  - a table with the deviation types, based on your previous imports from Workbook 2.
-  - Also you will see the count of deviations per type and also objects affected.
+1. Navigate to **Assurance > Active Deviations** in the NetBox menu.
+2. Within the UI you will see the deviations from your previous imports in Workbook 2, with their source and the object each one affects.
+
+> [!NOTE]
+> The list shows the last 24 hours by default. If you imported your data earlier than that, widen the time filter.
 
 ### Task 2 – Review All Deviations
 
@@ -79,7 +80,7 @@ In this exercise, you will create a branch for the discovered data and apply the
 
 1. Navigate to **Assurance > All Deviations**.
 2. At the bottom right of the page, change the pagination to **500 per Page** to view all deviations.
-3. Select all the devations with a source of **diode-sdk-excel**.
+3. Select all the deviations with a source of **diode-sdk-excel**.
 
 > [!TIP]
 > To select multiple deviations, hold **Shift** and click the **bottom entry** to select all deviations in between.
@@ -92,14 +93,14 @@ In this exercise, you will create a branch for the discovered data and apply the
 
 1. Navigate to **Assurance > All Deviations**.
 2. At the bottom right of the page, change the pagination to **500 per Page** to view all deviations. 
-3. Select all the devations within the list.
+3. Select all the deviations within the list.
 4. Once selected click **Apply Selected**.
 5. Select the branch **nb_assurance_applied_deviations**.
 6. Click **Apply Deviations** to commit the changes to the branch.
 
 ## Exercise 3: Merge Changes to Main
 
-In this exercise, you will merge the applied deviations from our branch ****nb_assurance_applied_deviations** into the **main** branch, whilst also following the Change Management approval process.
+In this exercise, you will merge the applied deviations from our branch **nb_assurance_applied_deviations** into the **main** branch, whilst also following the Change Management approval process.
 
 ### Task 1 – Review Changes Ahead
 
